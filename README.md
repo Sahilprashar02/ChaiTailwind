@@ -1,10 +1,14 @@
 # ChaiTailwind
 
+<div align="center">
+
 ![JavaScript](https://img.shields.io/badge/javascript-%23323330.svg?style=flat-square&logo=javascript&logoColor=%23F7DF1E)
 ![HTML5](https://img.shields.io/badge/html5-%23E34F26.svg?style=flat-square&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/css3-%231572B6.svg?style=flat-square&logo=css3&logoColor=white)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg?style=flat-square)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+
+</div>
 
 A lightweight utility-first CSS engine built with plain JavaScript. Instead of writing CSS rules, you add classes like `chai-p-24`, `chai-bg-chai`, and `chai-text-center` to your HTML. The script scans the DOM, converts those classes into inline styles, and removes the original utility classes.
 
