@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChaiTailwind</title>
+    <style>
+      :root {
+        --paper: #f6efe5;
+        --ink: #1b130d;
+        --muted: #6f6257;
+        --card: rgba(255, 248, 240, 0.78);
+        --line: rgba(79, 52, 28, 0.16);
+        --accent: #c8642c;
+        --accent-deep: #7b3416;
+        --accent-soft: #f3c59d;
+        --olive: #485d43;
+        --shadow: 0 22px 60px rgba(43, 24, 12, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(243, 197, 157, 0.9), transparent 32%),
+          radial-gradient(circle at bottom right, rgba(72, 93, 67, 0.25), transparent 28%),
+          linear-gradient(135deg, #f9f3ea 0%, #efe4d4 52%, #e7d8c7 100%);
+      }
+
+      .page-shell {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 80px;
+      }
+
+      .glass {
+        background: var(--card);
+        backdrop-filter: blur(14px);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-grid,
+      .feature-grid,
+      .utility-grid,
+      .footer-grid {
+        display: grid;
+        gap: 20px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.35fr 0.95fr;
+      }
+
+      .feature-grid,
+      .utility-grid,
+      .footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(123, 52, 22, 0.16);
+        padding: 8px 14px;
+        background: rgba(255, 251, 247, 0.75);
+        color: var(--accent-deep);
+        font-size: 14px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .section-title {
+        margin: 0 0 12px;
+        font-size: clamp(28px, 4vw, 48px);
+        line-height: 0.98;
+      }
+
+      .section-copy {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .stat-card,
+      .feature-card,
+      .utility-card,
+      .playground-card,
+      .footer-card {
+        border-radius: 28px;
+      }
+
+      .swatch-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .swatch {
+        width: 52px;
+        height: 52px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.42);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      }
+
+      .code-panel {
+        font-family: "Courier New", monospace;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #20150f;
+        color: #f6d9bd;
+      }
+
+      .demo-box {
+        transition: all 180ms ease;
+      }
+
+      button {
+        border: 0;
+        cursor: pointer;
+        font: inherit;
+      }
+
+      @media (max-width: 920px) {
+        .hero-grid,
+        .feature-grid,
+        .utility-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero-grid chai-items-stretch chai-gap-20 chai-mb-24">
+        <div class="glass chai-rounded-32 chai-p-28 chai-flex chai-flex-col chai-gap-16 chai-justify-between">
+          <div class="chai-flex chai-flex-col chai-gap-16">
+            <span class="chip">Build Your Own ChaiTailwind</span>
+            <h1 class="section-title">
+              A tiny utility-first CSS engine brewed with plain JavaScript.
+            </h1>
+            <p class="section-copy chai-text-18 chai-leading-30">
+              This demo scans the DOM for classes starting with <strong>chai-</strong>,
+              translates them into inline styles, and removes the original utility classes.
+              It behaves like a lightweight, client-side version of Tailwind.
+            </p>
+          </div>
+
+          <div class="chai-flex chai-flex-wrap chai-gap-12">
+            <div class="glass stat-card chai-p-16 chai-rounded-24 chai-border-1 chai-border-chai chai-w-160">
+              <div class="chai-text-12 chai-uppercase chai-text-mocha chai-mb-8">Engine</div>
+              <div class="chai-text-28 chai-font-800">JS Only</div>
+            </div>
+            <div class="glass stat-card chai-p-16 chai-rounded-24 chai-border-1 chai-border-olive chai-w-160">
+              <div class="chai-text-12 chai-uppercase chai-text-mocha chai-mb-8">Utilities</div>
+              <div class="chai-text-28 chai-font-800">40+</div>
+            </div>
+            <div class="glass stat-card chai-p-16 chai-rounded-24 chai-border-1 chai-border-caramel chai-w-160">
+              <div class="chai-text-12 chai-uppercase chai-text-mocha chai-mb-8">Style Mode</div>
+              <div class="chai-text-28 chai-font-800">Inline</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass chai-rounded-32 chai-p-28 chai-flex chai-flex-col chai-gap-20">
+          <div>
+            <div class="chai-text-12 chai-uppercase chai-text-mocha chai-mb-8">Color Tokens</div>
+            <div class="swatch-row">
+              <div class="swatch chai-bg-chai"></div>
+              <div class="swatch chai-bg-caramel"></div>
+              <div class="swatch chai-bg-olive"></div>
+              <div class="swatch chai-bg-cream"></div>
+              <div class="swatch chai-bg-coal"></div>
+            </div>
+          </div>
+
+          <div class="code-panel chai-rounded-24 chai-p-20 chai-text-14 chai-leading-24">
+&lt;div class="chai-p-24 chai-bg-chai chai-text-cream
+     chai-rounded-24 chai-text-center"&gt;
+  Brewed by DOM parsing
+&lt;/div&gt;
+          </div>
+
+          <div class="glass chai-rounded-24 chai-p-18 chai-border-1 chai-border-mocha">
+            <div class="chai-text-12 chai-uppercase chai-text-mocha chai-mb-8">How it works</div>
+            <p class="section-copy">
+              The engine reads each class token, maps it to a CSS property, applies the style,
+              and stores the original utility list in a data attribute for inspection.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chai-mb-24">
+        <div class="chai-flex chai-items-end chai-justify-between chai-gap-16 chai-mb-16">
+          <div>
+            <div class="chip">Supported Utilities</div>
+            <h2 class="section-title chai-text-36 chai-mt-12">Core feature set</h2>
+          </div>
+          <p class="section-copy chai-text-right chai-max-w-420">
+            Spacing, colors, typography, borders, flex, grid, display, alignment, sizing,
+            shadows, opacity, and more.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass feature-card chai-p-24 chai-rounded-28 chai-flex chai-flex-col chai-gap-12">
+            <div class="chai-bg-caramel chai-w-56 chai-h-56 chai-rounded-18 chai-flex chai-items-center chai-justify-center chai-text-28">01</div>
+            <h3 class="chai-m-0 chai-text-22">Utility parsing</h3>
+            <p class="section-copy">
+              Classes such as <code>chai-p-16</code> and <code>chai-bg-chai</code> are split
+              into tokens and resolved to inline styles.
+            </p>
+          </article>
+
+          <article class="glass feature-card chai-p-24 chai-rounded-28 chai-flex chai-flex-col chai-gap-12">
+            <div class="chai-bg-olive chai-text-cream chai-w-56 chai-h-56 chai-rounded-18 chai-flex chai-items-center chai-justify-center chai-text-28">02</div>
+            <h3 class="chai-m-0 chai-text-22">DOM traversal</h3>
+            <p class="section-copy">
+              The engine runs on page load and also watches for dynamically inserted nodes with a
+              MutationObserver.
+            </p>
+          </article>
+
+          <article class="glass feature-card chai-p-24 chai-rounded-28 chai-flex chai-flex-col chai-gap-12">
+            <div class="chai-bg-chai chai-text-cream chai-w-56 chai-h-56 chai-rounded-18 chai-flex chai-items-center chai-justify-center chai-text-28">03</div>
+            <h3 class="chai-m-0 chai-text-22">Reusable library</h3>
+            <p class="section-copy">
+              The parser is packaged as a small standalone module, so any HTML page can use the
+              same utility system.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="chai-mb-24">
+        <div class="chip">Live Playground</div>
+        <div class="utility-grid chai-mt-16">
+          <div class="glass playground-card chai-p-24 chai-rounded-28 chai-flex chai-flex-col chai-gap-16">
+            <div>
+              <h3 class="chai-m-0 chai-text-24 chai-mb-8">Click to remix classes</h3>
+              <p class="section-copy">
+                This box gets new <code>chai-*</code> classes at runtime. The observer notices the
+                change and restyles it automatically.
+              </p>
+            </div>
+
+            <div
+              id="playground-box"
+              class="demo-box chai-bg-cream chai-border-1 chai-border-mocha chai-rounded-24 chai-p-24 chai-text-center chai-text-20 chai-font-700 chai-text-coal"
+            >
+              Freshly brewed utilities
+            </div>
+
+            <div class="chai-flex chai-gap-12 chai-flex-wrap">
+              <button
+                id="warm-theme"
+                class="glass chai-px-18 chai-py-12 chai-rounded-full chai-border-1 chai-border-caramel chai-bg-caramel chai-text-coal chai-font-700"
+              >
+                Warm Brew
+              </button>
+              <button
+                id="dark-theme"
+                class="glass chai-px-18 chai-py-12 chai-rounded-full chai-border-1 chai-border-coal chai-bg-coal chai-text-cream chai-font-700"
+              >
+                Midnight Roast
+              </button>
+              <button
+                id="olive-theme"
+                class="glass chai-px-18 chai-py-12 chai-rounded-full chai-border-1 chai-border-olive chai-bg-olive chai-text-cream chai-font-700"
+              >
+                Matcha Mode
+              </button>
+            </div>
+          </div>
+
+          <div class="glass utility-card chai-p-24 chai-rounded-28 chai-flex chai-flex-col chai-gap-14">
+            <h3 class="chai-m-0 chai-text-24">Sample utilities</h3>
+            <div class="chai-flex chai-flex-col chai-gap-10">
+              <div class="glass chai-p-14 chai-rounded-20 chai-border-1 chai-border-chai">
+                <code>chai-p-24</code> -> padding: 24px
+              </div>
+              <div class="glass chai-p-14 chai-rounded-20 chai-border-1 chai-border-caramel">
+                <code>chai-bg-olive</code> -> background-color: olive token
+              </div>
+              <div class="glass chai-p-14 chai-rounded-20 chai-border-1 chai-border-mocha">
+                <code>chai-text-center</code> -> text-align: center
+              </div>
+              <div class="glass chai-p-14 chai-rounded-20 chai-border-1 chai-border-olive">
+                <code>chai-rounded-full</code> -> border-radius: 9999px
+              </div>
+              <div class="glass chai-p-14 chai-rounded-20 chai-border-1 chai-border-coal">
+                <code>chai-flex chai-items-center</code> -> layout utilities
+              </div>
+            </div>
+          </div>
+
+          <div class="glass utility-card chai-p-24 chai-rounded-28 chai-flex chai-flex-col chai-gap-14">
+            <h3 class="chai-m-0 chai-text-24">Applied styles</h3>
+            <pre
+              id="inspector-output"
+              class="code-panel chai-rounded-24 chai-p-20 chai-text-13 chai-leading-22 chai-h-full"
+            ></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer-grid">
+        <div class="glass footer-card chai-p-24 chai-rounded-28">
+          <div class="chip">Submission Notes</div>
+          <p class="section-copy chai-mt-12">
+            Host this page, record a quick walkthrough, and include the GitHub and live links in
+            your tweet for submission.
+          </p>
+        </div>
+        <div class="glass footer-card chai-p-24 chai-rounded-28">
+          <div class="chip">Engine Goal</div>
+          <p class="section-copy chai-mt-12">
+            Recreate the feel of utility-first CSS without generating stylesheets. Everything is
+            computed in the browser at runtime.
+          </p>
+        </div>
+        <div class="glass footer-card chai-p-24 chai-rounded-28">
+          <div class="chip">Tech Stack</div>
+          <p class="section-copy chai-mt-12">
+            Plain HTML, CSS, and JavaScript. No framework required, so deployment is simple on
+            GitHub Pages, Netlify, or Vercel.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
