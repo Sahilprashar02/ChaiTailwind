@@ -12,6 +12,11 @@
 
 A lightweight utility-first CSS engine built with plain JavaScript. Instead of writing CSS rules, you add classes like `chai-p-24`, `chai-bg-chai`, and `chai-text-center` to your HTML. The script scans the DOM, converts those classes into inline styles, and removes the original utility classes.
 
+## Demo Video
+
+![ChaiTailwind Demo](demo.mp4)
+
+
 ## What It Does
 
 - Traverses the DOM after page load
